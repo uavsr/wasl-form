@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASL | وَصل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233B;
+  --ink-2:#233A5C;
+  --ink-soft:#5C6C82;
+  --gold:#B8863B;
+  --gold-2:#D4A44C;
+  --paper:#FBF8F2;
+  --paper-2:#F1EADB;
+  --line:#E3DCC9;
+  --success:#3F7D5C;
+  --danger:#B5473F;
+  --white:#FFFFFF;
+  --radius:12px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif;
+  direction:rtl;
+  line-height:1.7;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 60px;}
+h1,h2,h3{font-family:'Tajawal',sans-serif;font-weight:900;margin:0;}
+.hero{
+  background:var(--ink);
+  color:var(--paper);
+  padding:44px 20px 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero .wrap{position:relative;z-index:2;}
+.brandline{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+.brandline .en{font-family:'Tajawal',sans-serif;font-weight:900;font-size:15px;letter-spacing:3px;color:var(--gold-2);}
+.brandline .ar{font-family:'Tajawal',sans-serif;font-weight:900;font-size:28px;}
+.hero p{color:#C9D2E0;font-size:15px;max-width:520px;margin-top:10px;}
+.hero-svg{position:absolute;left:-40px;bottom:-30px;opacity:.5;z-index:1;}
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 22px;
+  margin-top:-34px;
+  position:relative;
+  z-index:3;
+  box-shadow:0 10px 30px rgba(22,35,59,.08);
+}
+.start-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--paper);
+  border:none;border-radius:999px;
+  padding:14px 26px;font-size:15px;font-weight:700;
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+  cursor:pointer;margin-top:18px;
+}
+.start-btn:active{transform:scale(.98);}
+.mini{color:var(--ink-soft);font-size:13px;margin-top:14px;}
+.progress-wrap{margin:26px 0 8px;}
+.progress-svg{width:100%;display:block;}
+.step-label{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:2px;}
+.step-title{font-size:20px;margin-bottom:4px;}
+.step-count{color:var(--ink-soft);font-size:13px;margin-bottom:22px;}
+.field{margin-bottom:22px;}
+.field label.flabel{display:block;font-size:14.5px;font-weight:600;margin-bottom:8px;}
+.field label.flabel .req{color:var(--danger);margin-left:4px;}
+.field .hint{color:var(--ink-soft);font-size:12.5px;margin-top:6px;}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=url],select,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:8px;
+  padding:11px 13px;
+  font-size:15px;
+  font-family:inherit;
+  color:var(--ink);
+}
+textarea{min-height:80px;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-2);outline-offset:1px;border-color:var(--gold-2);}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  border:1px solid var(--line);
+  background:var(--paper);
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:13.5px;
+  cursor:pointer;
+  user-select:none;
+}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.radio-group{display:flex;flex-wrap:wrap;gap:8px;}
+.radio-chip{
+  border:1px solid var(--line);
+  background:var(--paper);
+  padding:9px 15px;
+  border-radius:8px;
+  font-size:13.5px;
+  cursor:pointer;
+}
+.radio-chip.active{background:var(--gold);color:var(--white);border-color:var(--gold);}
+.other-input{margin-top:8px;}
+.skillrow{
+  display:grid;grid-template-columns:1fr 110px 90px;gap:8px;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--paper-2);font-size:13.5px;
+}
+.skillrow:first-child{color:var(--ink-soft);font-size:12px;font-weight:600;}
+.error{color:var(--danger);font-size:12.5px;margin-top:6px;display:none;}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--danger);}
+.field.invalid .error{display:block;}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:30px;}
+.btn{
+  border:1px solid var(--ink);background:var(--white);color:var(--ink);
+  border-radius:999px;padding:12px 24px;font-size:14.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;
+}
+.btn.primary{background:var(--ink);color:var(--paper);}
+.btn.ghost{border-color:var(--line);color:var(--ink-soft);}
+.consent-box{background:var(--paper-2);border-radius:10px;padding:16px;font-size:13.5px;color:var(--ink-2);margin-bottom:16px;}
+.check-row{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
+.check-row input{width:18px;height:18px;margin-top:3px;flex-shrink:0;}
+.success-screen{text-align:center;padding:50px 10px;}
+.id-badge{
+  display:inline-block;background:var(--ink);color:var(--gold-2);
+  font-family:'Tajawal',sans-serif;font-weight:900;font-size:22px;
+  padding:12px 26px;border-radius:10px;margin:18px 0;letter-spacing:1px;
+}
+.admin-link{text-align:center;margin-top:28px;}
+.admin-link a{color:var(--ink-soft);font-size:12.5px;text-decoration:none;border-bottom:1px dashed var(--ink-soft);}
+.admin-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center;}
+.admin-bar input,.admin-bar select{flex:1;min-width:150px;}
+table.admtable{width:100%;border-collapse:collapse;font-size:13px;}
+table.admtable th{text-align:right;background:var(--paper-2);padding:9px 8px;font-weight:700;position:sticky;top:0;}
+table.admtable td{padding:9px 8px;border-bottom:1px solid var(--paper-2);vertical-align:top;}
+table.admtable tr:hover{background:var(--paper);cursor:pointer;}
+.badge{background:var(--paper-2);border-radius:6px;padding:2px 8px;font-size:11.5px;display:inline-block;margin:2px;}
+.modal-bg{position:fixed;inset:0;background:rgba(22,35,59,.55);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:30px 14px;overflow:auto;}
+.modal{background:var(--white);border-radius:14px;max-width:640px;width:100%;padding:24px;margin-top:20px;}
+.modal h3{margin-bottom:14px;}
+.modal .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--paper-2);font-size:13.5px;}
+.modal .row b{flex-shrink:0;color:var(--ink-soft);font-weight:600;min-width:170px;}
+.close-x{float:left;background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink-soft);}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px;}
+.stat{background:var(--paper-2);border-radius:10px;padding:12px 14px;}
+.stat .n{font-size:22px;font-weight:900;font-family:'Tajawal',sans-serif;}
+.stat .l{font-size:12px;color:var(--ink-soft);}
+.disclaimer{background:#FBF1E5;border:1px solid #E9D6B0;border-radius:10px;padding:14px;font-size:12.5px;color:#6b4f1f;margin-bottom:18px;}
+@media(max-width:480px){.step-title{font-size:18px;}.hero{padding:34px 16px 50px;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const CITIES = ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الظهران","الطائف","تبوك","أبها","خميس مشيط","بريدة","حائل","نجران","جازان","ينبع","الأحساء","القصيم","عرعر","سكاكا","أخرى"];
+const SKILLS = ["برمجة","تصميم جرافيك","ترجمة","كتابة محتوى","تدقيق لغوي","تسويق رقمي","مبيعات","خدمة عملاء","إدخال بيانات","Excel","Power BI","تصوير فوتوغرافي","مونتاج فيديو","إدارة حسابات التواصل الاجتماعي","بحث وتحليل","تنظيم وتنسيق فعاليات","تعليم وتدريب","محاسبة","أعمال إدارية ومكتبية","أعمال يدوية وحرفية","خدمات ميدانية","أخرى"];
+const RESOURCES = ["سيارة أو وسيلة نقل","معدات تصوير","أجهزة أو أدوات مهنية","مساحة عمل","استوديو","طابعة","موارد أخرى"];
+const SECTORS = ["فنادق","مطاعم","سياحة","حج وعمرة","شركات","مدارس","جامعات","عيادات","فعاليات","تقنية","عقار","تجارة","أخرى"];
+
+const API_URL = "https://script.google.com/macros/s/AKfycbzurdTBufkJQi-Cv1YZrCWKJISB_gYp4mcZMNBnIo2DCECXcvB1jZwQ2JlpXizxmJpk/exec";
+
+function uid(prefix){return prefix + '-' + Math.random().toString(36).slice(2,8).toUpperCase();}
+function genParticipantId(){
+  const d = new Date();
+  const stamp = d.getFullYear().toString().slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  const rand = Math.floor(Math.random()*900+100);
+  return 'WASL-' + stamp + '-' + rand;
+}
+
+const STEPS = [
+{id:'contact', title:'البيانات الأساسية والتواصل', fields:[
+  {id:'full_name', label:'الاسم الكامل', type:'text', required:true, placeholder:'مثال: أحمد محمد العتيبي'},
+  {id:'phone', label:'رقم الجوال', type:'tel', required:true, placeholder:'05xxxxxxxx'},
+  {id:'whatsapp', label:'رقم WhatsApp', type:'tel', required:true, placeholder:'05xxxxxxxx'},
+  {id:'email', label:'البريد الإلكتروني', type:'email', placeholder:'name@example.com'},
+  {id:'city', label:'المدينة', type:'select', required:true, options:CITIES},
+  {id:'work_mode', label:'إمكانية العمل', type:'radio', options:['عن بُعد','حضوريًا','كلاهما']},
+  {id:'contact_pref', label:'وسيلة التواصل المفضلة', type:'checkbox', options:['اتصال هاتفي','واتساب','بريد إلكتروني','رسالة نصية']},
+  {id:'contact_time', label:'أفضل أوقات التواصل', type:'checkbox', options:['صباحًا','ظهرًا','مساءً','أي وقت']}
+]},
+{id:'status', title:'الحالة المهنية الحالية', fields:[
+  {id:'current_status', label:'الحالة المهنية الحالية', col:'الحالة المهنية', type:'radio', required:true, options:['موظف','باحث عن عمل','طالب','مستقل','صاحب مشروع','يبحث عن دخل إضافي','غير ذلك'], other:true},
+  {id:'opportunity_type', label:'نوع الفرصة المطلوبة الآن', type:'checkbox', options:['وظيفة ثابتة','عمل جزئي','مشاريع','مهام قصيرة','فرص إضافية']},
+  {id:'start_availability', label:'متى يمكنك البدء؟', type:'radio', options:['فورًا','خلال أسبوع','خلال شهر','لاحقًا']},
+  {id:'hours_per_week', label:'عدد الساعات المتاحة أسبوعيًا (تقريبًا)', type:'number', placeholder:'مثال: 10'}
+]},
+{id:'education', title:'التعليم والخبرة', fields:[
+  {id:'education_level', label:'أعلى مؤهل', type:'select', options:['ثانوي','دبلوم','بكالوريوس','ماجستير','دكتوراه','أخرى']},
+  {id:'major', label:'التخصص', type:'text'},
+  {id:'university', label:'الجامعة / جهة التعليم', type:'text'},
+  {id:'grad_year', label:'سنة التخرج', type:'number', placeholder:'مثال: 2022'},
+  {id:'has_experience', label:'هل لديك خبرة عملية سابقة؟', type:'radio', options:['نعم','لا']},
+  {id:'years_experience', label:'عدد سنوات الخبرة', type:'number', showIf:d=>d.has_experience==='نعم'},
+  {id:'previous_jobs', label:'الوظائف الحالية والسابقة', type:'textarea', showIf:d=>d.has_experience==='نعم', placeholder:'اذكر المسمى الوظيفي وجهة العمل لكل وظيفة'},
+  {id:'sectors_worked', label:'المجالات والقطاعات التي سبق العمل فيها', type:'text', showIf:d=>d.has_experience==='نعم'},
+  {id:'tasks_executed', label:'المهام التي كنت تنفذها فعليًا', type:'textarea', showIf:d=>d.has_experience==='نعم'},
+  {id:'software_used', label:'البرامج والأنظمة التي تجيد استخدامها', type:'text', showIf:d=>d.has_experience==='نعم', placeholder:'مثال: Excel, Photoshop, SAP'},
+  {id:'linkedin', label:'رابط LinkedIn (إن وجد)', type:'url'},
+  {id:'cv_link', label:'رابط السيرة الذاتية', type:'url', hint:'ارفع ملف PDF على Google Drive أو أي مساحة تخزين وضع رابط المشاركة هنا'}
+]},
+{id:'skills', title:'المهارات الفعلية', fields:[
+  {id:'skills_list', label:'اختر جميع المهارات التي تجيدها', col:'المهارات', type:'checkbox', options:SKILLS, other:true},
+  {id:'skill_matrix', label:'مستوى الإتقان وسنوات الممارسة لكل مهارة', type:'skillmatrix', showIf:d=>(d.skills_list||[]).length>0},
+  {id:'top_skill', label:'ما المهارة الأقوى لديك؟', type:'text'},
+  {id:'end_to_end_task', label:'ما الشيء الذي تستطيع تنفيذه من البداية إلى النهاية دون تدريب؟', type:'textarea'},
+  {id:'paid_services', label:'ما الخدمات التي تستطيع تقديمها مقابل مبلغ مالي؟', type:'textarea'},
+  {id:'got_paid_before', label:'هل سبق أن حصلت على مقابل مالي مقابل إحدى مهاراتك؟', type:'radio', options:['نعم','لا']},
+  {id:'has_portfolio', label:'هل لديك نماذج أعمال أو Portfolio؟', type:'radio', options:['نعم','لا']},
+  {id:'portfolio_link', label:'رابط نماذج الأعمال', type:'url', showIf:d=>d.has_portfolio==='نعم', hint:'رابط Drive أو موقع شخصي أو حساب أعمال'}
+]},
+{id:'resources', title:'الخبرات والموارد الإضافية', fields:[
+  {id:'resources_list', label:'ما الذي تستطيع توفيره بالإضافة إلى مهاراتك؟', type:'checkbox', options:RESOURCES, other:true},
+  {id:'can_build_team', label:'هل تستطيع تكوين فريق أو الاستعانة بأشخاص آخرين عند الحاجة؟', type:'radio', options:['نعم','لا','ربما']}
+]},
+{id:'availability', title:'التوفر والقدرة التشغيلية', fields:[
+  {id:'operational_availability', label:'التوفر التشغيلي', col:'التوفر', type:'radio', options:['متاح فورًا','خلال أسبوع','لاحقًا']},
+  {id:'available_days', label:'الأيام المتاحة', type:'checkbox', options:['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة']},
+  {id:'available_hours', label:'أوقات العمل المتاحة', type:'checkbox', options:['صباحًا','ظهرًا','مساءً','متغيّر']},
+  {id:'weekly_hours_capacity', label:'عدد الساعات أسبوعيًا (الطاقة الفعلية)', type:'number'},
+  {id:'accepts', label:'يقبل تنفيذ:', type:'checkbox', options:['مهمة واحدة','مهام متكررة','مشروع قصير','مشروع طويل','عمل جزئي','وظيفة كاملة','العمل عن بُعد','العمل حضوريًا','التنقل عند الحاجة','فرص خارج مدينته']}
+]},
+{id:'compensation', title:'المقابل المالي', fields:[
+  {id:'pay_preference', label:'طريقة الأجر المفضلة', type:'checkbox', options:['بالساعة','بالمهمة','بالمشروع','راتب ثابت','عمولة']},
+  {id:'min_task_rate', label:'الحد الأدنى التقريبي مقابل مهمة قصيرة (ريال)', type:'number'},
+  {id:'hourly_rate', label:'السعر التقريبي بالساعة (ريال)', type:'number'},
+  {id:'project_rate', label:'السعر التقريبي للمشروع (ريال)', type:'number'},
+  {id:'negotiable', label:'هل تقبل التفاوض على السعر؟', type:'radio', options:['نعم','لا']},
+  {id:'accepts_trial_paid_task', label:'هل تقبل تنفيذ مهمة تجريبية صغيرة مدفوعة قبل المشروع؟', type:'radio', options:['نعم','لا']}
+]},
+{id:'languages', title:'اللغات والتعامل مع العملاء', fields:[
+  {id:'arabic_level', label:'اللغة العربية', type:'select', options:['أساسي','جيد','ممتاز','لغة أم']},
+  {id:'english_level', label:'اللغة الإنجليزية', type:'select', options:['أساسي','جيد','ممتاز','لغة أم']},
+  {id:'other_languages', label:'لغات إضافية', type:'text'},
+  {id:'direct_client_contact', label:'هل تستطيع التواصل مباشرة مع العميل؟', type:'radio', options:['نعم','لا']},
+  {id:'can_explain_service', label:'هل تستطيع شرح الخدمة التي تقدمها بوضوح؟', type:'radio', options:['نعم','لا']},
+  {id:'can_write_proposal', label:'هل تستطيع كتابة عرض أو وصف احترافي لخدمتك؟', type:'radio', options:['نعم','لا']},
+  {id:'client_experience', label:'هل لديك خبرة سابقة في التعامل مع العملاء؟', type:'radio', options:['نعم','لا']},
+  {id:'handles_confidential_info', label:'هل تستطيع التعامل مع معلومات سرية أو حساسة بشكل مهني؟', type:'radio', options:['نعم','لا']}
+]},
+{id:'scenarios', title:'مواقف عملية', fields:[
+  {id:'scenario_deadline', label:'إذا التزمت بتسليم مهمة في موعد محدد واكتشفت أنك لن تستطيع الالتزام، ماذا تفعل؟', type:'textarea'},
+  {id:'scenario_unclear', label:'إذا كانت تعليمات العميل غير واضحة، كيف تتصرف؟', type:'textarea'},
+  {id:'scenario_error', label:'إذا اكتشفت خطأ في عمل سلمته للعميل، ماذا تفعل؟', type:'textarea'},
+  {id:'scenario_change', label:'إذا غيّر العميل طلبه أثناء تنفيذ المشروع، كيف تتعامل معه؟', type:'textarea'}
+]},
+{id:'sectors', title:'العلاقات والخبرة في القطاعات', fields:[
+  {id:'sectors_experience', label:'المجالات التي لديك معرفة أو خبرة أو شبكة علاقات فيها', col:'قطاعات الخبرة', type:'checkbox', options:SECTORS, other:true},
+  {id:'sector_note', label:'وضّح باختصار نوع خبرتك أو علاقتك في هذه المجالات (اختياري)', type:'textarea', showIf:d=>(d.sectors_experience||[]).length>0},
+  {id:'can_refer', label:'إذا وصلتك فرصة لا تناسب مهاراتك لكنك تعرف شخصًا مناسبًا لها، هل تستطيع ترشيحه؟', type:'radio', options:['نعم','لا']}
+]},
+{id:'opportunities', title:'نوع الفرص التي تبحث عنها', fields:[
+  {id:'desired_opportunities', label:'اختر كل ما ينطبق', col:'نوع الفرص المطلوبة', type:'checkbox', options:['وظيفة ثابتة','وظيفة جزئية','مهمة قصيرة','مشروع مستقل','عمل بالعمولة','شراكة','الحصول على عملاء','تقديم خدمات','توسيع شبكة العلاقات','اكتساب خبرة','غير ذلك'], other:true}
+]},
+{id:'scale', title:'قابلية التوسع', fields:[
+  {id:'scale_capacity', label:'إذا حصلت على خمس مهام مشابهة خلال شهر واحد، هل تستطيع تنفيذها؟', type:'radio', options:['نعم، بمفردي','نعم، إذا توفر مساعد','أستطيع تكوين فريق','لا']}
+]},
+{id:'consent', title:'الموافقة والخصوصية', fields:[
+  {id:'consent_note', type:'note'},
+  {id:'consent_checkbox', label:'أوافق على استخدام بياناتي لهذا الغرض', type:'consent', required:true}
+]}
+];
+
+const FIELD_LABELS = {};
+const COLS = {};
+STEPS.forEach(s=>s.fields.forEach(f=>{
+  if(f.label) FIELD_LABELS[f.id]=f.label;
+  if(f.type!=='note') COLS[f.id] = f.col || f.label || f.id;
+}));
+
+let formData = {};
+let currentStep = -1;
+let screen = 'landing';
+let lastParticipantId = '';
+
+const app = document.getElementById('app');
+
+function heroSvg(){
+  return `<svg class="hero-svg" width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="170" r="5" fill="#D4A44C"/>
+  <circle cx="150" cy="70" r="5" fill="#D4A44C"/>
+  <circle cx="260" cy="150" r="5" fill="#D4A44C"/>
+  <circle cx="320" cy="50" r="5" fill="#D4A44C"/>
+  <path d="M60 170 C 100 60, 110 60, 150 70 S 220 220, 260 150 S 300 30, 320 50" stroke="#D4A44C" stroke-width="1.5" fill="none" opacity="0.55"/>
+  </svg>`;
+}
+
+function progressSvg(){
+  const total = STEPS.length;
+  const w = 680, pad = 24;
+  const gap = (w - pad*2) / (total-1);
+  let dots='', lines='';
+  for(let i=0;i<total;i++){
+    const x = pad + gap*i;
+    const done = i < currentStep;
+    const active = i === currentStep;
+    const color = active ? 'var(--gold)' : (done ? 'var(--ink)' : '#D8D2C1');
+    if(i>0){
+      const x0 = pad+gap*(i-1);
+      const lc = i<=currentStep ? 'var(--ink)' : '#D8D2C1';
+      lines += `<line x1="${x0+7}" y1="14" x2="${x-7}" y2="14" stroke="${lc}" stroke-width="2"/>`;
+    }
+    dots += `<circle cx="${x}" cy="14" r="6.5" fill="${color}"/>`;
+  }
+  return `<svg class="progress-svg" viewBox="0 0 ${w} 28" preserveAspectRatio="none">${lines}${dots}</svg>`;
+}
+
+function fieldWrap(field, inner){
+  const req = field.required ? '<span class="req">*</span>' : '';
+  return `<div class="field" id="fw-${field.id}">
+    ${field.label ? `<label class="flabel">${field.label}${req}</label>` : ''}
+    ${inner}
+    ${field.hint ? `<div class="hint">${field.hint}</div>` : ''}
+    <div class="error">هذا الحقل مطلوب</div>
+  </div>`;
+}
+
+function renderFieldHTML(field){
+  const v = formData[field.id];
+  switch(field.type){
+    case 'text': case 'tel': case 'email': case 'url': case 'number':
+      return fieldWrap(field, `<input type="${field.type}" id="in-${field.id}" value="${v?String(v).replace(/"/g,'&quot;'):''}" placeholder="${field.placeholder||''}">`);
+    case 'textarea':
+      return fieldWrap(field, `<textarea id="in-${field.id}" placeholder="${field.placeholder||''}">${v||''}</textarea>`);
+    case 'select':
+      return fieldWrap(field, `<select id="in-${field.id}"><option value="">اختر...</option>${field.options.map(o=>`<option value="${o}" ${v===o?'selected':''}>${o}</option>`).join('')}</select>`);
+    case 'radio': {
+      const chips = field.options.map(o=>`<div class="radio-chip ${v===o?'active':''}" data-val="${o}" data-field="${field.id}">${o}</div>`).join('');
+      const otherBox = field.other && v==='غير ذلك' ? `<input type="text" class="other-input" id="in-${field.id}_other" value="${formData[field.id+'_other']||''}" placeholder="حدد...">` : '';
+      return fieldWrap(field, `<div class="radio-group">${chips}</div>${otherBox}`);
+    }
+    case 'checkbox': {
+      const arr = v||[];
+      const chips = field.options.map(o=>`<div class="chip ${arr.includes(o)?'active':''}" data-val="${o}" data-field="${field.id}">${o}</div>`).join('');
+      const otherBox = field.other && arr.includes('أخرى') ? `<input type="text" class="other-input" id="in-${field.id}_other" value="${formData[field.id+'_other']||''}" placeholder="حدد...">` : (field.other && arr.includes('غير ذلك') ? `<input type="text" class="other-input" id="in-${field.id}_other" value="${formData[field.id+'_other']||''}" placeholder="حدد...">` : '');
+      return fieldWrap(field, `<div class="chip-group">${chips}</div>${otherBox}`);
+    }
+    case 'skillmatrix': {
+      const arr = formData.skills_list || [];
+      const details = formData.skill_details || {};
+      let rows = `<div class="skillrow"><span>المهارة</span><span>مستوى الإتقان</span><span>سنوات</span></div>`;
+      arr.forEach(sk=>{
+        const d = details[sk] || {};
+        rows += `<div class="skillrow">
+          <span>${sk}</span>
+          <select data-skill="${sk}" data-kind="level" class="skm">
+            <option value="">--</option>
+            ${[1,2,3,4,5].map(n=>`<option value="${n}" ${d.level==n?'selected':''}>${n}</option>`).join('')}
+          </select>
+          <input type="number" min="0" data-skill="${sk}" data-kind="years" class="skm" value="${d.years||''}" style="padding:6px 8px;">
+        </div>`;
+      });
+      return fieldWrap(field, rows);
+    }
+    case 'consent':
+      return `<div class="field">
+        <div class="consent-box">تعبئة النموذج لا تعني ضمان الحصول على وظيفة أو فرصة. تُجمع البيانات لغرض دراسة المهارات والخبرات والتواصل عند توفر فرص مناسبة، ويحق لك طلب حذف بياناتك مستقبلًا بالتواصل معنا.</div>
+        <label class="check-row"><input type="checkbox" id="in-consent_checkbox" ${v?'checked':''}><span>أوافق على استخدام بياناتي لهذا الغرض</span></label>
+        <div class="error">يجب الموافقة على الشروط لإتمام التسجيل</div>
+      </div>`;
+    case 'note':
+      return '';
+    default: return '';
+  }
+}
+
+function attachFieldEvents(field){
+  const cont = document.getElementById('fw-'+field.id) || app;
+  if(['text','tel','email','url','number','textarea'].includes(field.type)){
+    const el = document.getElementById('in-'+field.id);
+    if(el) el.addEventListener('input', e=>{formData[field.id]=e.target.value; clearError(field.id);});
+  }
+  if(field.type==='select'){
+    const el = document.getElementById('in-'+field.id);
+    if(el) el.addEventListener('change', e=>{formData[field.id]=e.target.value; clearError(field.id); renderStep();});
+  }
+  if(field.type==='radio'){
+    cont.querySelectorAll('.radio-chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        formData[field.id] = chip.dataset.val;
+        clearError(field.id);
+        renderStep();
+      });
+    });
+    const oi = document.getElementById('in-'+field.id+'_other');
+    if(oi) oi.addEventListener('input', e=>{formData[field.id+'_other']=e.target.value;});
+  }
+  if(field.type==='checkbox'){
+    cont.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const arr = formData[field.id] || [];
+        const val = chip.dataset.val;
+        const idx = arr.indexOf(val);
+        if(idx>-1) arr.splice(idx,1); else arr.push(val);
+        formData[field.id] = arr;
+        clearError(field.id);
+        renderStep();
+      });
+    });
+    const oi = document.getElementById('in-'+field.id+'_other');
+    if(oi) oi.addEventListener('input', e=>{formData[field.id+'_other']=e.target.value;});
+  }
+  if(field.type==='skillmatrix'){
+    cont.querySelectorAll('.skm').forEach(el=>{
+      el.addEventListener('change', e=>{
+        const sk = el.dataset.skill, kind = el.dataset.kind;
+        formData.skill_details = formData.skill_details || {};
+        formData.skill_details[sk] = formData.skill_details[sk] || {};
+        formData.skill_details[sk][kind] = el.value;
+      });
+      if(el.tagName==='INPUT') el.addEventListener('input', e=>{
+        const sk = el.dataset.skill, kind = el.dataset.kind;
+        formData.skill_details = formData.skill_details || {};
+        formData.skill_details[sk] = formData.skill_details[sk] || {};
+        formData.skill_details[sk][kind] = el.value;
+      });
+    });
+  }
+  if(field.type==='consent'){
+    const el = document.getElementById('in-consent_checkbox');
+    if(el) el.addEventListener('change', e=>{formData.consent_checkbox = e.target.checked; clearError('consent_checkbox');});
+  }
+}
+
+function clearError(id){
+  const fw = document.getElementById('fw-'+id);
+  if(fw) fw.classList.remove('invalid');
+}
+
+function validateStep(step){
+  let ok = true;
+  step.fields.forEach(f=>{
+    if(f.showIf && !f.showIf(formData)) return;
+    if(!f.required) return;
+    const val = formData[f.id];
+    const empty = f.type==='checkbox' ? !(val && val.length) : !val;
+    if(empty){
+      ok = false;
+      const fw = document.getElementById('fw-'+f.id);
+      if(fw) fw.classList.add('invalid');
+    }
+  });
+  return ok;
+}
+
+function buildLabeledRecord(id){
+  const labeled = {};
+  labeled['رقم التسجيل'] = id;
+  labeled['تاريخ التسجيل'] = new Date().toISOString();
+  Object.keys(COLS).forEach(fid=>{
+    let v = formData[fid];
+    if(v===undefined || v===null || v==='' || (Array.isArray(v)&&v.length===0)) return;
+    if(Array.isArray(v)) v = v.join('، ');
+    if(typeof v === 'object') v = JSON.stringify(v);
+    labeled[COLS[fid]] = v;
+  });
+  return labeled;
+}
+
+async function submitForm(){
+  if(API_URL.indexOf('PASTE_YOUR')===0){
+    alert('لم يتم إعداد رابط قاعدة البيانات (Google Apps Script) بعد. راجع تعليمات الإعداد قبل نشر النموذج.');
+    return;
+  }
+  const id = genParticipantId();
+  const labeled = buildLabeledRecord(id);
+  const nextBtn = document.getElementById('nextBtn');
+  if(nextBtn){ nextBtn.disabled = true; nextBtn.textContent = 'جاري الإرسال...'; }
+  try{
+    await fetch(API_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(labeled)
+    });
+    lastParticipantId = id;
+    screen = 'success';
+    render();
+  }catch(err){
+    alert('تعذّر الاتصال بقاعدة البيانات. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.');
+    console.error(err);
+    if(nextBtn){ nextBtn.disabled = false; nextBtn.textContent = 'إرسال البيانات'; }
+  }
+}
+
+function renderStep(){
+  const step = STEPS[currentStep];
+  const visibleFields = step.fields.filter(f=>!f.showIf || f.showIf(formData));
+  const isLast = currentStep === STEPS.length-1;
+  app.innerHTML = `
+  <div class="hero">
+    <div class="wrap">
+      <div class="brandline"><span class="ar">WASL</span><span class="en">وَصل</span></div>
+    </div>
+    ${heroSvg()}
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="progress-wrap">${progressSvg()}</div>
+      <div class="step-label">القسم ${currentStep+1} من ${STEPS.length}</div>
+      <h2 class="step-title">${step.title}</h2>
+      <div id="fields">${visibleFields.map(renderFieldHTML).join('')}</div>
+      <div class="nav-row">
+        <button class="btn ghost" id="backBtn">${currentStep===0?'إلغاء':'السابق'}</button>
+        <button class="btn primary" id="nextBtn">${isLast?'إرسال البيانات':'التالي'}</button>
+      </div>
+    </div>
+  </div>`;
+  visibleFields.forEach(attachFieldEvents);
+  document.getElementById('backBtn').onclick = ()=>{
+    if(currentStep===0){screen='landing';render();}
+    else{currentStep--;renderStep();}
+  };
+  document.getElementById('nextBtn').onclick = ()=>{
+    if(!validateStep(step)){
+      document.querySelector('.field.invalid')?.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    if(isLast){ submitForm(); }
+    else{ currentStep++; renderStep(); }
+  };
+}
+
+function renderLanding(){
+  const notConfigured = API_URL.indexOf('PASTE_YOUR')===0;
+  app.innerHTML = `
+  <div class="hero">
+    <div class="wrap">
+      <div class="brandline"><span class="ar">WASL</span><span class="en">وَصل</span></div>
+      <p>سجّل بياناتك ومهاراتك وخبراتك لتنضم إلى شبكة وصل، حيث نربط أصحاب المهارات بفرص العمل والمشاريع والمهام المناسبة لهم.</p>
+    </div>
+    ${heroSvg()}
+  </div>
+  <div class="wrap">
+    ${notConfigured?'<div class="disclaimer" style="margin-top:20px;">لم يتم ربط النموذج بقاعدة البيانات بعد. افتح كود الصفحة وضع رابط Google Apps Script في المتغير API_URL أعلى ملف الجافاسكربت قبل نشر الرابط للناس.</div>':''}
+    <div class="card">
+      <h3 style="margin-bottom:10px;">قبل أن تبدأ</h3>
+      <p style="color:var(--ink-soft);font-size:14px;">
+        يستغرق التسجيل من 6 إلى 10 دقائق. ستظهر لك فقط الأسئلة المرتبطة بإجاباتك، وبإمكانك التنقل بين الأقسام بسهولة من جوالك.
+        بعد الإرسال ستحصل على رقم تسجيل خاص بك.
+      </p>
+      <button class="start-btn" id="startBtn">ابدأ التسجيل ←</button>
+      <div class="mini">تعبئة النموذج لا تضمن الحصول على وظيفة أو فرصة، والبيانات تُستخدم فقط لأغراض المطابقة والتواصل.</div>
+    </div>
+    <div class="admin-link"><a href="#" id="adminLink">لوحة تحكم الإدارة</a></div>
+  </div>`;
+  document.getElementById('startBtn').onclick = ()=>{
+    formData = {};
+    currentStep = 0;
+    screen = 'form';
+    render();
+  };
+  document.getElementById('adminLink').onclick = (e)=>{
+    e.preventDefault();
+    const code = prompt('أدخل رمز الدخول للوحة الإدارة:');
+    if(code === 'WASL-ADMIN-2026'){ screen='admin'; render(); }
+    else if(code!==null){ alert('رمز غير صحيح'); }
+  };
+}
+
+function renderSuccess(){
+  app.innerHTML = `
+  <div class="hero">
+    <div class="wrap"><div class="brandline"><span class="ar">WASL</span><span class="en">وَصل</span></div></div>
+    ${heroSvg()}
+  </div>
+  <div class="wrap">
+    <div class="card success-screen">
+      <h2 class="step-title">تم استلام بياناتك بنجاح</h2>
+      <p style="color:var(--ink-soft);">شكرًا لتسجيلك في وصل. احتفظ برقم التسجيل الخاص بك:</p>
+      <div class="id-badge">${lastParticipantId}</div>
+      <p style="color:var(--ink-soft);font-size:14px;">سنتواصل معك عند توفر فرصة مناسبة لمهاراتك واهتماماتك.</p>
+      <button class="btn primary" id="anotherBtn" style="margin-top:10px;">تسجيل مشارك آخر</button>
+    </div>
+  </div>`;
+  document.getElementById('anotherBtn').onclick = ()=>{formData={};currentStep=0;screen='form';render();};
+}
+
+let adminData = [];
+let adminLoaded = false;
+let adminError = '';
+
+async function loadAdminData(){
+  adminError = '';
+  try{
+    const res = await fetch(API_URL, {method:'GET'});
+    const rows = await res.json();
+    rows.sort((a,b)=> String(b['تاريخ التسجيل']||'').localeCompare(String(a['تاريخ التسجيل']||'')));
+    adminData = rows;
+  }catch(err){
+    adminError = 'تعذّر تحميل البيانات من Google Sheets. تأكد من صحة رابط الـ API وأن الاستضافة مفعّلة.';
+    adminData = [];
+    console.error(err);
+  }
+  adminLoaded = true;
+}
+
+function csvEscape(v){
+  if(v===undefined || v===null) return '';
+  v = String(v).replace(/"/g,'""');
+  return `"${v}"`;
+}
+
+function allColumns(rows){
+  const set = new Set();
+  rows.forEach(r=>Object.keys(r).forEach(k=>set.add(k)));
+  return ['رقم التسجيل','تاريخ التسجيل', ...[...set].filter(k=>k!=='رقم التسجيل' && k!=='تاريخ التسجيل')];
+}
+
+function exportCSV(rows){
+  const cols = allColumns(rows);
+  const lines = [cols.map(csvEscape).join(',')];
+  rows.forEach(r=> lines.push(cols.map(c=>csvEscape(r[c])).join(',')));
+  const csv = '\uFEFF' + lines.join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'wasl-participants.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function detailModal(r){
+  const rows = Object.keys(r).filter(k=>r[k]!==undefined && r[k]!==null && r[k]!=='')
+    .map(k=>`<div class="row"><b>${k}</b><span>${r[k]}</span></div>`).join('');
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal">
+    <button class="close-x">×</button>
+    <h3>${r['الاسم الكامل'] || 'مشارك'} — ${r['رقم التسجيل']||''}</h3>
+    ${rows}
+  </div>`;
+  bg.onclick = (e)=>{ if(e.target===bg) bg.remove(); };
+  bg.querySelector('.close-x').onclick = ()=>bg.remove();
+  document.body.appendChild(bg);
+}
+
+async function renderAdmin(){
+  app.innerHTML = `<div class="wrap" style="padding-top:30px;">
+    <div class="brandline" style="margin-bottom:16px;"><span class="ar" style="color:var(--ink)">WASL</span><span class="en" style="color:var(--gold)">لوحة الإدارة</span></div>
+    <div class="disclaimer">تنبيه: هذه اللوحة تعرض البيانات مباشرة من جدول Google Sheets المرتبط بالنموذج. رابط الوصول لهذه اللوحة (خطوة الدخول قبلها) ليس حماية حقيقية بمستوى مؤسسي، ورابط الـ API نفسه إن انكشف يتيح لأي شخص قراءة كل البيانات. لا تشارك رابط الـ API مع أحد، واعتبر جدول Google Sheets نفسه هو المصدر الرسمي والأكثر أمانًا للبيانات.</div>
+    <div id="adminBody">جاري تحميل البيانات...</div>
+  </div>`;
+  await loadAdminData();
+  renderAdminBody();
+}
+
+function renderAdminBody(query, cityF, skillF){
+  const body = document.getElementById('adminBody');
+  if(adminError){
+    body.innerHTML = `<p style="color:var(--danger);">${adminError}</p><button class="btn" id="retryBtn">إعادة المحاولة</button>`;
+    document.getElementById('retryBtn').onclick = async ()=>{ body.innerHTML='جاري إعادة المحاولة...'; await loadAdminData(); renderAdminBody(query,cityF,skillF); };
+    return;
+  }
+  let rows = adminData;
+  if(cityF) rows = rows.filter(r=>r['المدينة']===cityF);
+  if(skillF) rows = rows.filter(r=>String(r['المهارات']||'').includes(skillF));
+  if(query){
+    const q = query.trim().toLowerCase();
+    rows = rows.filter(r=> JSON.stringify(r).toLowerCase().includes(q));
+  }
+  const cities = [...new Set(adminData.map(r=>r['المدينة']).filter(Boolean))];
+  const skills = [...new Set(adminData.flatMap(r=>String(r['المهارات']||'').split('، ')).filter(Boolean))];
+  body.innerHTML = `
+    <div class="stat-cards">
+      <div class="stat"><div class="n">${adminData.length}</div><div class="l">إجمالي المسجلين</div></div>
+      <div class="stat"><div class="n">${cities.length}</div><div class="l">مدن مختلفة</div></div>
+      <div class="stat"><div class="n">${skills.length}</div><div class="l">مهارات مختلفة</div></div>
+      <div class="stat"><div class="n">${rows.length}</div><div class="l">نتائج الفلترة الحالية</div></div>
+    </div>
+    <div class="admin-bar">
+      <input type="text" id="searchBox" placeholder="ابحث بالاسم، المدينة، المهارة..." value="${query||''}">
+      <select id="cityFilter"><option value="">كل المدن</option>${cities.map(c=>`<option ${c===cityF?'selected':''}>${c}</option>`).join('')}</select>
+      <select id="skillFilter"><option value="">كل المهارات</option>${skills.map(s=>`<option ${s===skillF?'selected':''}>${s}</option>`).join('')}</select>
+      <button class="btn" id="refreshBtn">تحديث</button>
+      <button class="btn primary" id="exportBtn">تصدير CSV</button>
+    </div>
+    <p class="hint" style="margin-bottom:12px;">يمكنك أيضًا فتح جدول Google Sheets مباشرة لعرض كامل البيانات وفرزها وعمل جداول محورية.</p>
+    <div style="overflow-x:auto;">
+    <table class="admtable">
+      <thead><tr><th>رقم التسجيل</th><th>الاسم</th><th>المدينة</th><th>الحالة</th><th>أبرز المهارات</th><th>التوفر</th><th>التاريخ</th></tr></thead>
+      <tbody>
+        ${rows.map((r,i)=>`<tr data-i="${i}"><td>${r['رقم التسجيل']||''}</td><td>${r['الاسم الكامل']||''}</td><td>${r['المدينة']||''}</td><td>${r['الحالة المهنية']||''}</td><td>${String(r['المهارات']||'').split('، ').filter(Boolean).slice(0,3).map(s=>`<span class="badge">${s}</span>`).join('')}</td><td>${r['التوفر']||''}</td><td>${String(r['تاريخ التسجيل']||'').slice(0,10)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    ${rows.length===0?'<p style="color:var(--ink-soft);padding:20px 0;">لا توجد نتائج مطابقة.</p>':''}
+    </div>`;
+  document.getElementById('searchBox').oninput = (e)=>renderAdminBody(e.target.value, cityF, skillF);
+  document.getElementById('cityFilter').onchange = (e)=>renderAdminBody(query, e.target.value, skillF);
+  document.getElementById('skillFilter').onchange = (e)=>renderAdminBody(query, cityF, e.target.value);
+  document.getElementById('refreshBtn').onclick = async ()=>{ body.innerHTML='جاري التحديث...'; await loadAdminData(); renderAdminBody(query,cityF,skillF); };
+  document.getElementById('exportBtn').onclick = ()=>exportCSV(rows);
+  body.querySelectorAll('tbody tr').forEach(tr=>{
+    tr.onclick = ()=>detailModal(rows[+tr.dataset.i]);
+  });
+}
+
+function render(){
+  if(screen==='landing') renderLanding();
+  else if(screen==='form') renderStep();
+  else if(screen==='success') renderSuccess();
+  else if(screen==='admin') renderAdmin();
+}
+
+render();
+</script>
+</body>
+</html>
